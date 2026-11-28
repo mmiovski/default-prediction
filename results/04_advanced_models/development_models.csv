@@ -1,0 +1,4 @@
+family,features,tree_profile,trees,C,cutoff
+XGBoost,aligned_full,deep,80,0.0,0.33888256549835205
+logistic,aligned_linear,none,0,0.1,0.3063868192480186
+logistic + XGBoost,aligned,medium,40,0.1,0.36287182569503784
