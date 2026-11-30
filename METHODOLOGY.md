@@ -29,9 +29,9 @@ An initial check summarized the training columns and counted missing values befo
 
 Logistic regression: This is the baseline model. Its prediction cutoff is its classification threshold. The five fitted thresholds ranged from 24.7% to 26.2%, so a case with 30% predicted default risk would be classified as a default in every fold.
 
-KNN: Estimated default risk is the fraction of the nearest `k` cases that defaulted. The grid compares a local estimate (11 neighbors) with progressively smoother estimates (31 and 61). All three are odd, which rules out a tied vote at the fixed 0.5 threshold. The original plan called for a small range of neighbor counts to keep the baseline interpretable. It gives no formula for the exact counts.
+KNN: Estimated default risk is the fraction of the nearest `k` cases that defaulted. The grid compares a local estimate (11 neighbors) with progressively smoother estimates (31 and 61). All three are odd, which rules out a tied vote at the fixed 0.5 threshold.
 
-XGBoost: Depth limits successive splits within each tree. Tree count controls how many rounds refine the predictions. The initial plan called for shallow trees and a small grid. The exact grid values have no recorded formula. Depth 4 and 300 trees were the largest values tested and won all five folds, motivating the wider search in Section 3.
+XGBoost: Depth limits successive splits within each tree. Tree count controls how many rounds refine the predictions. Depth 4 and 300 trees were the largest values tested and won all five folds, motivating the wider search in Section 3.
 
 Scoring: F1 balances precision (how often a default prediction is correct) and recall (how many defaults are caught). `f1` uses the tuned threshold. `f1_at_0.5` uses a fixed 50% threshold on the same probabilities, showing how much tuning the threshold helped. XGBoost ranked first in every outer fold using the tuned threshold.
 
@@ -104,7 +104,7 @@ Each row shows the configuration with the highest F1 across 3 inner folds for on
 | 4 | Leafwise, 32 leaves | 0.686 |
 | 5 | Regularized depthwise, depth 6 | 0.691 |
 
-Mean outer F1 was **0.678** on cases excluded from model selection.
+Mean outer F1 was 0.678 on cases excluded from model selection.
 
 ## 4. Exploring Default Patterns and Testing New Predictors
 
